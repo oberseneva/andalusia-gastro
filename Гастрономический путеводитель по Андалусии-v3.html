@@ -1,0 +1,2537 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Гастрономический путеводитель по Андалусии</title>
+
+  <!-- Мягкие антиквенные шрифты в стиле винного альманаха и дорогого ресторанного меню -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+
+  <style>
+    :root {
+      --book-w: min(93vw, 450px);
+      --book-h: min(81dvh, 680px);
+      --tab-strip-h: 48px;
+      --footer-bar-h: 44px;
+
+      /* Палитра дорогого ресторанного меню и винного переплёта */
+      --wine-deep: #3D121D;
+      --wine-mid: #5A1E2B;
+      --wine-dark: #2B0C14;
+      --gold-foil: #C8A252;
+      --gold-soft: #DFC384;
+      --gold-muted: #9E7C3B;
+      --parchment: #F8F2E7;
+      --parchment-deep: #EFE4D0;
+      --ink-main: #2A1E1B;
+      --ink-soft: #54413B;
+      --wax-dop: #7B222D;
+      --wax-igp: #3B4E3E;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      overflow: hidden;
+      background-color: #1A1012;
+      background-image:
+        radial-gradient(ellipse at 50% 35%, rgba(84, 34, 44, 0.42) 0%, rgba(16, 10, 11, 0.96) 100%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 238, 210, 0.012) 0px,
+          rgba(255, 238, 210, 0.012) 2px,
+          transparent 2px,
+          transparent 10px
+        );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lora', Georgia, serif;
+      color: var(--ink-main);
+      user-select: none;
+    }
+
+    .stage {
+      width: var(--book-w);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Верхняя полоса закладок-разделов */
+    .top-slot {
+      width: 100%;
+      height: var(--tab-strip-h);
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    /* Корпус блокнота фиксированной геометрии */
+    .notebook-body {
+      width: var(--book-w);
+      height: var(--book-h);
+      position: relative;
+      flex-shrink: 0;
+      z-index: 15;
+    }
+
+    /* Нижний слот управления под книгой */
+    .bottom-slot {
+      width: 100%;
+      height: var(--footer-bar-h);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding-top: 8px;
+      z-index: 25;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== ВИННО-БОРДОВЫЙ КОЖАНЫЙ ПЕРЕПЛЁТ (ОБЛОЖКИ) ==================== */
+    .wine-cover {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px 18px 18px 6px;
+      background-color: var(--wine-deep);
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(166, 72, 92, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 84% 82%, rgba(132, 48, 66, 0.25) 0%, transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(20, 6, 9, 0.55) 0%, transparent 34%),
+        radial-gradient(rgba(255, 232, 200, 0.032) 1px, transparent 0),
+        linear-gradient(148deg, #521A26 0%, #3D121D 52%, #2B0C14 100%);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 6px 6px, 100% 100%;
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.78),
+        0 8px 18px rgba(0, 0, 0, 0.52),
+        inset 0 1px 1px rgba(244, 210, 152, 0.24),
+        inset 0 -4px 12px rgba(15, 4, 7, 0.8),
+        4px 4px 0 -1px #EFE4D0,
+        5px 5px 0 -1px #B89F7A,
+        8px 8px 0 -2px #E4D5BB,
+        9px 9px 0 -2px #9B825E;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 30px 24px 32px 40px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wine-cover.back-cover {
+      border-radius: 18px 6px 6px 18px;
+      padding: 30px 40px 32px 24px;
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.78),
+        0 8px 18px rgba(0, 0, 0, 0.52),
+        inset 0 1px 1px rgba(244, 210, 152, 0.24),
+        inset 0 -4px 12px rgba(15, 4, 7, 0.8),
+        -4px 4px 0 -1px #EFE4D0,
+        -5px 5px 0 -1px #B89F7A,
+        -8px 8px 0 -2px #E4D5BB,
+        -9px 9px 0 -2px #9B825E;
+    }
+
+    /* Двойная тиснёная золотая рамка на обложке */
+    .cover-gold-border {
+      position: absolute;
+      inset: 14px 14px 14px 30px;
+      border: 1px solid rgba(200, 162, 82, 0.42);
+      border-radius: 4px 12px 12px 4px;
+      box-shadow:
+        inset 0 0 0 4px transparent,
+        inset 0 0 0 5px rgba(200, 162, 82, 0.16);
+      pointer-events: none;
+    }
+
+    .wine-cover.back-cover .cover-gold-border {
+      inset: 14px 30px 14px 14px;
+      border-radius: 12px 4px 4px 12px;
+    }
+
+    .cover-spine-left {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 28px;
+      background: linear-gradient(
+        90deg,
+        rgba(15, 4, 7, 0.58) 0%,
+        rgba(244, 210, 152, 0.09) 48%,
+        rgba(12, 3, 5, 0.62) 82%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    .cover-spine-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 28px;
+      background: linear-gradient(
+        270deg,
+        rgba(15, 4, 7, 0.58) 0%,
+        rgba(244, 210, 152, 0.09) 48%,
+        rgba(12, 3, 5, 0.62) 82%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Верхний гербовый знак (ветвь каменного дуба дехесы и подпись региона) */
+    .cover-emblem {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding-top: 4px;
+    }
+
+    .cover-region-tag {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      opacity: 0.88;
+      text-shadow: 0 -1px 1px rgba(15, 3, 6, 0.85), 0 1px 0 rgba(255, 224, 158, 0.18);
+    }
+
+    /* Центральный блок вдавленного золотого тиснения прямо по коже переплёта */
+    .debossed-title-zone {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 6px;
+    }
+
+    .debossed-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0;
+      opacity: 0.72;
+    }
+
+    .debossed-ornament span {
+      height: 1px;
+      width: 54px;
+      background: linear-gradient(90deg, transparent, rgba(223, 195, 132, 0.65), transparent);
+      box-shadow: 0 -1px 0 rgba(16, 3, 6, 0.85);
+    }
+
+    .cover-debossed-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(29px, 7.2vw, 37px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: 0.015em;
+      margin: 0;
+      /* Эффект вдавленного золотого тиснения (debossed gold foil) на винно-бордовой коже */
+      color: #D7B46A;
+      text-shadow:
+        0 -1.5px 1px rgba(14, 2, 5, 0.94),
+        0 1px 0 rgba(255, 232, 176, 0.28),
+        0 3px 8px rgba(14, 2, 5, 0.55);
+    }
+
+    /* Единственная сдержанная кнопка в тон переплёта */
+    .cover-actions {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 4px;
+    }
+
+    .btn-cover-subtle {
+      width: 100%;
+      max-width: 266px;
+      padding: 11px 18px;
+      border-radius: 4px;
+      border: 1px solid rgba(200, 162, 82, 0.48);
+      background: rgba(255, 245, 228, 0.055);
+      color: var(--gold-soft);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow:
+        inset 0 1px 2px rgba(14, 3, 6, 0.45),
+        0 1px 0 rgba(244, 210, 152, 0.14);
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
+    }
+
+    .btn-cover-subtle:hover {
+      background: rgba(200, 162, 82, 0.16);
+      border-color: rgba(223, 195, 132, 0.78);
+      color: #FFF4DC;
+      transform: translateY(-1px);
+    }
+
+    .btn-cover-subtle:active {
+      transform: translateY(0);
+    }
+
+    /* ==================== ВЕРХНИЕ ЗАКЛАДКИ-СТИКЕРЫ РАЗДЕЛОВ ==================== */
+    .sticky-tabs-track {
+      width: 100%;
+      height: 58px;
+      margin-bottom: -11px;
+      padding: 0 10px 11px;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      overflow-x: auto;
+      overflow-y: visible;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      pointer-events: auto;
+    }
+
+    .sticky-tabs-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sticky-tab {
+      position: relative;
+      flex: 1 0 auto;
+      min-width: 72px;
+      max-width: 114px;
+      min-height: 34px;
+      border: 1px solid rgba(200, 162, 82, 0.45);
+      border-bottom: none;
+      outline: none;
+      border-radius: 7px 9px 0 0;
+      padding: 5px 8px 6px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.08;
+      text-align: center;
+      white-space: normal;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition:
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.24s ease,
+        box-shadow 0.24s ease;
+    }
+
+    .sticky-tab.is-back {
+      z-index: 1;
+      color: #3E2D26;
+      filter: brightness(0.78) saturate(0.78);
+      transform: translateY(6px);
+      box-shadow: inset 0 -6px 8px rgba(24, 12, 14, 0.38);
+    }
+
+    .sticky-tab.is-back:hover {
+      filter: brightness(0.9) saturate(0.9);
+      transform: translateY(4px);
+    }
+
+    .sticky-tab.is-front {
+      z-index: 40;
+      color: #241517;
+      filter: brightness(1.03);
+      transform: translateY(9px);
+      padding: 6px 10px 11px;
+      border-radius: 8px 10px 3px 3px;
+      box-shadow:
+        0 -3px 8px rgba(0, 0, 0, 0.25),
+        0 4px 8px rgba(42, 22, 24, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    /* ==================== ОТКРЫТЫЙ БЛОКНОТ И ПЕРГАМЕНТНЫЙ ЛИСТ ==================== */
+    .open-shell {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px 18px 18px 8px;
+      background-color: var(--wine-deep);
+      background-image: linear-gradient(145deg, #521A26 0%, #2B0C14 100%);
+      padding: 8px 9px 10px 8px;
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.78),
+        0 6px 16px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1px rgba(244, 210, 152, 0.22);
+      position: relative;
+      z-index: 15;
+    }
+
+    .paper-sheet {
+      width: 100%;
+      height: 100%;
+      border-radius: 4px 13px 13px 4px;
+      background-color: var(--parchment);
+      background-image:
+        linear-gradient(
+          90deg,
+          rgba(52, 24, 28, 0.28) 0%,
+          rgba(86, 48, 42, 0.11) 2.6%,
+          transparent 8%,
+          transparent 94%,
+          rgba(162, 128, 78, 0.12) 100%
+        ),
+        radial-gradient(circle at 93% 6%, rgba(182, 142, 82, 0.16) 0%, transparent 24%),
+        radial-gradient(circle at 91% 94%, rgba(168, 128, 72, 0.18) 0%, transparent 26%),
+        radial-gradient(rgba(110, 82, 54, 0.045) 1px, transparent 0),
+        linear-gradient(180deg, #FAF5EC 0%, #F2E8D6 100%);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 6px 6px, 100% 100%;
+      box-shadow:
+        2px 2px 0 #E4D6BC,
+        4px 4px 0 #D2C1A1,
+        5px 6px 14px rgba(0, 0, 0, 0.36);
+      padding: 12px 16px 11px 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Тонкая двойная внутренняя рамка в стиле меню */
+    .paper-sheet::before {
+      content: '';
+      position: absolute;
+      inset: 7px 8px 7px 11px;
+      border: 1px solid rgba(200, 162, 82, 0.34);
+      border-radius: 2px 10px 10px 2px;
+      pointer-events: none;
+    }
+
+    @keyframes flipNext {
+      0% { opacity: 0.45; transform: perspective(1200px) rotateY(-9deg) scale(0.99); }
+      100% { opacity: 1; transform: perspective(1200px) rotateY(0deg) scale(1); }
+    }
+
+    @keyframes flipPrev {
+      0% { opacity: 0.45; transform: perspective(1200px) rotateY(9deg) scale(0.99); }
+      100% { opacity: 1; transform: perspective(1200px) rotateY(0deg) scale(1); }
+    }
+
+    .anim-next { animation: none; }
+    .anim-prev { animation: none; }
+
+    /* Верхняя шапка страницы — фиксированная высота на 2 строки, без обрезания названий разделов */
+    .page-top-meta {
+      min-height: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(200, 162, 82, 0.38);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-kicker {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.14;
+      text-transform: uppercase;
+      color: var(--wine-mid);
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+
+    .toc-mini-btn {
+      background: rgba(200, 162, 82, 0.14);
+      border: 1px solid rgba(200, 162, 82, 0.48);
+      border-radius: 3px;
+      padding: 3px 9px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-main);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease;
+    }
+
+    .toc-mini-btn:hover {
+      background: rgba(200, 162, 82, 0.28);
+    }
+
+    /* ==================== ЗОЛОТИСТОЕ ПАСПАРТУ ДЛЯ ФОТОГРАФИЙ ==================== */
+    .passepartout-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      margin: 2px auto 9px;
+      padding: 6px;
+      background: linear-gradient(145deg, #FCF8F0 0%, #EDE0C9 100%);
+      border: 1px solid rgba(200, 162, 82, 0.78);
+      border-radius: 3px;
+      box-shadow:
+        0 6px 16px -4px rgba(38, 20, 22, 0.28),
+        inset 0 0 0 2px #F7EFE1,
+        inset 0 0 0 3px rgba(200, 162, 82, 0.42);
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .photo-viewport {
+      position: relative;
+      width: 100%;
+      height: clamp(138px, 21svh, 180px);
+      overflow: hidden;
+      border-radius: 2px;
+      background: #EFE4D0;
+    }
+
+    .photo-viewport::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, transparent 58%, rgba(46, 24, 20, 0.22) 100%),
+        linear-gradient(180deg, rgba(248, 232, 200, 0.06) 0%, rgba(72, 34, 28, 0.08) 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .photo-img {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      filter: contrast(1.02) saturate(0.96) sepia(0.06);
+      transition: transform 0.35s ease;
+    }
+
+    .photo-img:hover {
+      transform: scale(1.02);
+    }
+
+    .photo-fallback-art {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(252, 246, 234, 0.92) 0%, rgba(231, 215, 187, 0.95) 100%);
+      color: var(--ink-soft);
+    }
+
+    .fallback-file-badge {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--wine-mid);
+      border: 1px dashed rgba(123, 34, 45, 0.45);
+      padding: 2px 10px;
+      border-radius: 3px;
+      background: rgba(255, 250, 242, 0.7);
+    }
+
+    .fallback-caption {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink-soft);
+      max-width: 220px;
+      line-height: 1.2;
+    }
+
+    /* ==================== ТЕКСТ КАРТОЧЕК ПРОДУКТОВ И БЛЮД ==================== */
+    .product-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 2px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      position: relative;
+      z-index: 2;
+    }
+
+    .product-body::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .product-body::-webkit-scrollbar-thumb {
+      background: rgba(200, 162, 82, 0.45);
+      border-radius: 3px;
+    }
+
+    .dish-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(22px, 5.4vw, 26px);
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.12;
+      margin: 0 0 3px;
+    }
+
+    .dish-origin {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--wine-mid);
+      margin: 0 0 7px;
+    }
+
+    .dish-desc {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(13.5px, 3.4vw, 15px);
+      line-height: 1.54;
+      color: var(--ink-main);
+      margin: 0;
+    }
+
+    /* ==================== КЛИКАБЕЛЬНЫЕ СУРГУЧНЫЕ ПЕЧАТИ DOP И IGP ==================== */
+    .seal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 0 6px 1px;
+      margin: 0 1px;
+      border-radius: 3px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.25;
+      vertical-align: baseline;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+
+    .seal-badge.seal-dop {
+      background: rgba(123, 34, 45, 0.12);
+      color: var(--wax-dop);
+      border: 1px solid rgba(123, 34, 45, 0.48);
+      box-shadow: 0 1px 2px rgba(123, 34, 45, 0.12);
+    }
+
+    .seal-badge.seal-igp {
+      background: rgba(59, 78, 62, 0.12);
+      color: var(--wax-igp);
+      border: 1px solid rgba(59, 78, 62, 0.48);
+      box-shadow: 0 1px 2px rgba(59, 78, 62, 0.12);
+    }
+
+    .seal-badge:hover {
+      transform: translateY(-1px);
+      filter: brightness(0.95);
+      box-shadow: 0 2px 6px rgba(42, 22, 24, 0.22);
+    }
+
+    .seal-dot {
+      font-size: 9px;
+      opacity: 0.85;
+    }
+
+    /* ==================== ОГЛАВЛЕНИЕ (ВНУТРИ БЛОКНОТА) ==================== */
+    .toc-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 3px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .toc-body::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .toc-body::-webkit-scrollbar-thumb {
+      background: rgba(200, 162, 82, 0.5);
+      border-radius: 3px;
+    }
+
+    .toc-section-card {
+      background: rgba(255, 251, 244, 0.72);
+      border: 1px solid rgba(200, 162, 82, 0.42);
+      border-radius: 4px;
+      padding: 8px 10px;
+    }
+
+    .toc-section-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 0 0 5px;
+      margin-bottom: 5px;
+      border-bottom: 1px dashed rgba(200, 162, 82, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--wine-mid);
+      cursor: pointer;
+    }
+
+    .toc-section-btn:hover {
+      color: var(--wine-deep);
+    }
+
+    .toc-pages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .toc-page-link {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 3px 4px;
+      border-radius: 3px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 12.5px;
+      color: var(--ink-main);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .toc-page-link:hover {
+      background: rgba(200, 162, 82, 0.18);
+    }
+
+    .toc-page-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--gold-muted);
+      flex-shrink: 0;
+    }
+
+    /* ==================== НИЖНЯЯ НАВИГАЦИЯ СТРАНИЦЫ ==================== */
+    .page-footer-nav {
+      flex: 0 0 32px;
+      height: 32px;
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px solid rgba(200, 162, 82, 0.38);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .nav-link-btn {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--wine-mid);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.16s ease;
+    }
+
+    .nav-link-btn:hover {
+      color: var(--ink-main);
+    }
+
+    .nav-link-btn.prev-btn { justify-self: start; text-align: left; }
+    .nav-link-btn.next-btn { justify-self: end; text-align: right; }
+
+    .page-num-label {
+      justify-self: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    /* Кнопки под блокнотом */
+    .footer-pill-btn {
+      background: rgba(61, 18, 29, 0.92);
+      color: var(--gold-soft);
+      border: 1px solid rgba(200, 162, 82, 0.48);
+      border-radius: 4px;
+      padding: 5px 16px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+      transition: background-color 0.18s ease, transform 0.16s ease;
+    }
+
+    .footer-pill-btn:hover {
+      background: #5A1E2B;
+      transform: translateY(-1px);
+    }
+
+    /* ==================== ВСПЛЫВАЮЩЕЕ ОКНО СУРГУЧНОЙ СНОСКИ (DOP / IGP) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(16, 8, 10, 0.76);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeInBackdrop 0.2s ease;
+    }
+
+    @keyframes fadeInBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .seal-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      background-color: var(--parchment);
+      background-image: linear-gradient(180deg, #FCF7EE 0%, #EFE3CC 100%);
+      border: 1px solid rgba(200, 162, 82, 0.85);
+      border-radius: 6px;
+      padding: 22px 20px 18px;
+      box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.72),
+        inset 0 0 0 3px var(--parchment),
+        inset 0 0 0 4px rgba(200, 162, 82, 0.42);
+      text-align: center;
+    }
+
+    .seal-x-btn {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: none;
+      border: none;
+      font-size: 20px;
+      line-height: 1;
+      color: var(--ink-soft);
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .wax-seal-circle {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FDF6E8;
+      box-shadow:
+        0 5px 12px rgba(28, 10, 12, 0.38),
+        inset 0 2px 4px rgba(255, 255, 255, 0.28),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.35);
+      border: 2px dashed rgba(255, 236, 200, 0.45);
+    }
+
+    .wax-seal-circle.is-dop { background: radial-gradient(circle at 35% 30%, #9E2E3C, #661923); }
+    .wax-seal-circle.is-igp { background: radial-gradient(circle at 35% 30%, #4E6852, #2F4032); }
+
+    .seal-modal-latin {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--wine-mid);
+      margin: 0 0 4px;
+    }
+
+    .seal-modal-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+
+    .seal-modal-desc {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 14px;
+      line-height: 1.52;
+      color: var(--ink-main);
+      margin: 0 0 16px;
+      text-align: left;
+    }
+
+    .seal-close-btn {
+      padding: 7px 22px;
+      border-radius: 4px;
+      border: 1px solid rgba(200, 162, 82, 0.7);
+      background: var(--wine-deep);
+      color: var(--gold-soft);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Полноэкранный просмотр фотографии */
+    .photo-zoom-card {
+      position: relative;
+      background: var(--parchment);
+      padding: 10px;
+      border: 1px solid var(--gold-foil);
+      border-radius: 4px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.8);
+      max-width: min(92vw, 760px);
+    }
+
+    .photo-zoom-card img {
+      display: block;
+      max-height: 74vh;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .photo-zoom-caption {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 22px;
+      font-weight: 600;
+      color: #F8EFE0;
+      margin: 10px 0 0;
+      text-align: center;
+    }
+
+    /* ==================== ВСТУПИТЕЛЬНАЯ СТРАНИЦА (ПЕРЕД ОГЛАВЛЕНИЕМ) ==================== */
+    .intro-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 18px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(24px, 6vw, 29px);
+      font-weight: 700;
+      color: var(--wine-mid);
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .intro-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      opacity: 0.7;
+    }
+
+    .intro-divider span {
+      height: 1px;
+      width: 48px;
+      background: linear-gradient(90deg, transparent, var(--gold-foil), transparent);
+    }
+
+    .intro-text {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(14px, 3.6vw, 15.5px);
+      line-height: 1.66;
+      color: var(--ink-main);
+      margin: 0;
+      text-align: left;
+      text-indent: 18px;
+    }
+
+    /* ==================== ГАСТРОНОМИЧЕСКАЯ КАРТА (СПИСОК ГОРОДОВ БЕЗ ФОТО) ==================== */
+    .map-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .map-body::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .map-body::-webkit-scrollbar-thumb {
+      background: rgba(200, 162, 82, 0.5);
+      border-radius: 3px;
+    }
+
+    .map-intro-note {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      margin: 0 0 2px;
+      text-align: center;
+    }
+
+    .map-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .map-item {
+      background: rgba(255, 251, 244, 0.72);
+      border: 1px solid rgba(200, 162, 82, 0.38);
+      border-radius: 4px;
+      padding: 7px 10px;
+    }
+
+    .map-item-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .map-city {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--wine-mid);
+    }
+
+    .map-origin {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--ink-soft);
+      flex-shrink: 0;
+    }
+
+    .map-dishes {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-main);
+      margin: 0;
+    }
+  </style>
+  <link rel="preload" as="image" href="01.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="02.jpg" />
+  <link rel="preload" as="image" href="03.jpg" />
+</head>
+<body>
+
+  <main class="stage">
+    <!-- ВЕРХНИЙ СЛОТ: боковые закладки-стикеры разделов -->
+    <div class="top-slot">
+      <nav id="sticky-tabs" class="sticky-tabs-track hidden" aria-label="Разделы путеводителя"></nav>
+    </div>
+
+    <!-- ФИКСИРОВАННЫЙ КОРПУС КНИГИ -->
+    <div class="notebook-body">
+
+      <!-- 1. ПЕРЕДНЯЯ ОБЛОЖКА (ЭКРАН 0) -->
+      <section id="front-cover-view" class="wine-cover" aria-label="Обложка путеводителя">
+        <div class="cover-spine-left"></div>
+        <div class="cover-gold-border"></div>
+
+        <!-- Верхний декоративный знак Андалусии (оливковая ветвь с плодами) -->
+        <div class="cover-emblem">
+          <svg width="44" height="44" viewBox="0 0 64 64" fill="none" stroke="#DFC384" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 48 C24 38 36 28 48 16" />
+            <path d="M24 40 C16 39 13 33 17 29 C21 29 24 34 24 40 Z" />
+            <path d="M32 32 C31 24 36 19 41 21 C41 26 37 31 32 32 Z" />
+            <path d="M31 33 C39 34 44 39 41 44 C36 43 32 39 31 33 Z" />
+            <path d="M23 41 C29 44 32 49 28 53 C24 51 22 46 23 41 Z" />
+            <ellipse cx="42" cy="18" rx="3.2" ry="4.4" transform="rotate(35 42 18)" fill="rgba(223,195,132,0.22)" />
+            <ellipse cx="47" cy="24" rx="3.2" ry="4.4" transform="rotate(60 47 24)" fill="rgba(223,195,132,0.22)" />
+            <ellipse cx="28" cy="27" rx="3" ry="4.1" transform="rotate(-25 28 27)" fill="rgba(223,195,132,0.22)" />
+          </svg>
+          <span class="cover-region-tag">Andalucía</span>
+        </div>
+
+        <!-- Центральное название с эффектом вдавленного золотого тиснения по коже -->
+        <div class="debossed-title-zone">
+          <div class="debossed-ornament">
+            <span></span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#D7B46A">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+            </svg>
+            <span></span>
+          </div>
+          <h1 class="cover-debossed-title">Гастрономический<br />путеводитель по<br />Андалусии</h1>
+          <div class="debossed-ornament">
+            <span></span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#D7B46A">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+            </svg>
+            <span></span>
+          </div>
+        </div>
+
+        <!-- Строго одна кнопка на обложке, открывающая Оглавление -->
+        <div class="cover-actions">
+          <button type="button" class="btn-cover-subtle" onclick="openIntroPage('next')">
+            Открыть путеводитель
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. ОТКРЫТЫЙ БЛОКНОТ (ОГЛАВЛЕНИЕ ИЛИ СТРАНИЦЫ 2–42) -->
+      <section id="open-notebook-view" class="open-shell hidden" aria-label="Страница путеводителя">
+        <article id="paper-sheet" class="paper-sheet"></article>
+      </section>
+
+      <!-- 3. ЗАДНЯЯ ОБЛОЖКА ПО ЗАВЕРШЕНИИ -->
+      <section id="back-cover-view" class="wine-cover back-cover hidden" aria-label="Задняя обложка">
+        <div class="cover-spine-right"></div>
+        <div class="cover-gold-border"></div>
+
+        <div class="cover-emblem">
+          <span class="cover-region-tag">¡Buen provecho!</span>
+        </div>
+
+        <div class="debossed-title-zone">
+          <div class="debossed-ornament">
+            <span></span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#D7B46A">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+            </svg>
+            <span></span>
+          </div>
+          <p class="cover-debossed-title" style="font-size: clamp(30px, 7.4vw, 38px);">Приятного<br />аппетита</p>
+          <div class="debossed-ornament">
+            <span></span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#D7B46A">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+            </svg>
+            <span></span>
+          </div>
+        </div>
+
+        <!-- Строго одна кнопка на задней обложке, открывающая Оглавление -->
+        <div class="cover-actions">
+          <button type="button" class="btn-cover-subtle" onclick="openIntroPage('next')">
+            Читать с начала
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- НИЖНИЙ СЛОТ УПРАВЛЕНИЯ ПОД КНИГОЙ -->
+    <div class="bottom-slot">
+      <button id="footer-toc-btn" type="button" class="footer-pill-btn hidden" onclick="openTableOfContents('prev')">
+        Оглавление
+      </button>
+      <button id="close-book-btn" type="button" class="footer-pill-btn hidden" onclick="showFrontCover()">
+        На обложку
+      </button>
+    </div>
+  </main>
+
+  <!-- Всплывающее окно с расшифровкой DOP / IGP -->
+  <div id="seal-modal" class="modal-backdrop hidden" onclick="closeSealModal(event)">
+    <div class="seal-modal-card" role="dialog" aria-modal="true" aria-labelledby="seal-modal-title">
+      <button type="button" class="seal-x-btn" onclick="closeSealModal()" aria-label="Закрыть">×</button>
+      <div id="seal-wax-circle" class="wax-seal-circle is-dop">DOP</div>
+      <p id="seal-modal-latin" class="seal-modal-latin"></p>
+      <h3 id="seal-modal-title" class="seal-modal-title"></h3>
+      <p id="seal-modal-desc" class="seal-modal-desc"></p>
+      <button type="button" class="seal-close-btn" onclick="closeSealModal()">Понятно</button>
+    </div>
+  </div>
+
+  <!-- Полноэкранный просмотр фотографии -->
+  <div id="photo-modal" class="modal-backdrop hidden" onclick="closePhotoModal(event)">
+    <div style="display:flex; flex-direction:column; align-items:center;">
+      <div class="photo-zoom-card">
+        <img id="modal-img" src="" alt="" />
+      </div>
+      <p id="modal-caption" class="photo-zoom-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    const SEAL_DEFINITIONS = {
+      DOP: {
+        code: 'DOP',
+        cssClass: 'is-dop',
+        latin: 'Denominación de Origen Protegida',
+        title: 'Защищённое наименование места происхождения',
+        description:
+          'Все этапы производства, переработки и подготовки продукта проходят в определённой географической зоне, а его свойства связаны с этим местом. Испанский эквивалент европейского PDO.'
+      },
+      IGP: {
+        code: 'IGP',
+        cssClass: 'is-igp',
+        latin: 'Indicación Geográfica Protegida',
+        title: 'Защищённое географическое указание',
+        description:
+          'Достаточно, чтобы хотя бы один из этапов производства, переработки или подготовки проходил в указанном регионе и продукт был связан с его происхождением. Европейский эквивалент PGI.'
+      }
+    };
+
+    const SECTIONS = [
+            {
+                        "id": "dishes",
+                        "num": "I",
+                        "title": "Традиционные блюда",
+                        "tabLabel": "I. Блюда",
+                        "tabBg": "#D8DFD0",
+                        "pages": [
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "01",
+                                                "image": "01.jpg",
+                                                "title": "Гаспачо",
+                                                "origin": "Gazpacho andaluz",
+                                                "description": "Холодный суп из спелых томатов, огурца, перца, чеснока, оливкового масла и уксуса. Иногда в него добавляют хлеб. Летнее блюдо, которое в жару подают даже в стаканах."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "02",
+                                                "image": "02.jpg",
+                                                "title": "Сальморехо",
+                                                "origin": "Salmorejo cordobés",
+                                                "description": "Густой холодный томатный крем из Кордовы с хлебом и оливковым маслом. Его подают с рубленым варёным яйцом и хамоном. В отличие от гаспачо, он плотный и нежный."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "03",
+                                                "image": "03.jpg",
+                                                "title": "Ахобланко",
+                                                "origin": "Ajoblanco",
+                                                "description": "Белый холодный суп из миндаля, хлеба, чеснока, оливкового масла и воды. Его часто подают с виноградом или кусочками дыни. Особенно характерен для Малаги."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "04",
+                                                "image": "04.jpg",
+                                                "title": "Порра анткерана",
+                                                "origin": "Porra antequerana",
+                                                "description": "Густой холодный суп из томатов, хлеба, перца и оливкового масла. Похож на сальморехо, но имеет свои особенности и обычно подаётся с тунцом, яйцом и хамоном."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "05",
+                                                "image": "05.jpg",
+                                                "title": "Эспинакас кон гарбанзос",
+                                                "origin": "Espinacas con garbanzos",
+                                                "description": "Тушёный шпинат с нутом, чесноком, паприкой и кумином. Знаменитая севильская закуска, связанная с домашней кухней и традицией постных блюд."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "06",
+                                                "image": "06.jpg",
+                                                "title": "Пипиррана",
+                                                "origin": "Pipirrana",
+                                                "description": "Овощной салат из томатов, перца, огурца и оливкового масла. В Хаэне его часто дополняют тунцом или яйцом. Лёгкое блюдо для жарких дней."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "07",
+                                                "image": "07.jpg",
+                                                "title": "Альборония",
+                                                "origin": "Alboronía",
+                                                "description": "Тушёное овощное блюдо из тыквы, баклажанов, томатов и перца, напоминающее рататуй. Считается одним из блюд андалусской кухни с арабским наследием."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "08",
+                                                "image": "08.jpg",
+                                                "title": "Андрахос",
+                                                "origin": "Andrajos",
+                                                "description": "Крестьянское рагу из Хаэна с кусочками тонкого теста, которые варят в бульоне с треской, кроликом или другими продуктами. Сытная еда сельской местности."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "09",
+                                                "image": "09.jpg",
+                                                "title": "Мигас",
+                                                "origin": "Migas",
+                                                "description": "Жареные хлебные крошки с чесноком и оливковым маслом, иногда с колбасой, беконом или овощами. В разных провинциях существуют свои варианты. Исторически это простая крестьянская еда."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "10",
+                                                "image": "10.jpg",
+                                                "title": "Косидо андалус",
+                                                "origin": "Cocido andaluz",
+                                                "description": "Сытное рагу с нутом, мясом и овощами. Традиционное домашнее блюдо, особенно подходящее для прохладного сезона."
+                                    }
+                        ]
+            },
+            {
+                        "id": "seafood",
+                        "num": "II",
+                        "title": "Рыба и морепродукты",
+                        "tabLabel": "II. Морепродукты",
+                        "tabBg": "#C9DCE0",
+                        "pages": [
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "11",
+                                                "image": "11.jpg",
+                                                "title": "Эспето",
+                                                "origin": "Espeto de sardinas",
+                                                "description": "Сардины, нанизанные на длинную тростниковую шпажку и приготовленные на углях. Особенно знамениты в Малаге, где их традиционно жарят прямо на пляже в лодках-мангалах."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "12",
+                                                "image": "12.jpg",
+                                                "title": "Пескаито фрито",
+                                                "origin": "Pescaíto frito",
+                                                "description": "Ассорти из небольших рыб и морепродуктов, слегка обвалянных в муке и обжаренных в оливковом масле. Подают горячими, часто с лимоном."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "13",
+                                                "image": "13.jpg",
+                                                "title": "Тортильитас де камаронес",
+                                                "origin": "Tortillitas de camarones",
+                                                "description": "Тонкие хрустящие лепёшки из жидкого теста с мелкими креветками и зеленью. Знаменитая закуска из Кадиса."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "14",
+                                                "image": "14.jpg",
+                                                "title": "Гамбас аль ахийо",
+                                                "origin": "Gambas al ajillo",
+                                                "description": "Креветки, приготовленные в горячем оливковом масле с чесноком. Популярная закуска, которую подают в маленьких глиняных сковородках."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "15",
+                                                "image": "15.jpg",
+                                                "title": "Красный тунец",
+                                                "origin": "Atún rojo",
+                                                "description": "Особый продукт побережья Кадиса, связанный с древней традицией ловли тунца во время его сезонной миграции через пролив."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "16",
+                                                "image": "16.jpg",
+                                                "title": "Абас кон чокос",
+                                                "origin": "Habas con chocos",
+                                                "description": "Тушёные бобы с каракатицей. Блюдо из Уэльвы, сочетающее овощи и морепродукты."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "17",
+                                                "image": "17.jpg",
+                                                "title": "Урта а ла ротенья",
+                                                "origin": "Urta a la roteña",
+                                                "description": "Рыба урта, приготовленная с томатами, перцем, луком и оливковым маслом. Традиционное блюдо Роты в провинции Кадис."
+                                    }
+                        ]
+            },
+            {
+                        "id": "meats",
+                        "num": "III",
+                        "title": "Мясные блюда и деревенская кухня",
+                        "tabLabel": "III. Мясо",
+                        "tabBg": "#EBD3C8",
+                        "pages": [
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "18",
+                                                "image": "18.jpg",
+                                                "title": "Фламенкин",
+                                                "origin": "Flamenquín cordobés",
+                                                "description": "Рулет из свинины с начинкой из хамона, обвалянный в панировке и обжаренный. Блюдо из Кордовы, обычно подаётся с картофелем."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "19",
+                                                "image": "19.jpg",
+                                                "title": "Рабо де торо",
+                                                "origin": "Rabo de toro",
+                                                "description": "Медленно тушёный бычий хвост с овощами и вином. Мясо становится мягким и легко отделяется от кости. Особенно ассоциируется с Кордовой."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "20",
+                                                "image": "20.jpg",
+                                                "title": "Плато альпухарреньо",
+                                                "origin": "Plato alpujarreño",
+                                                "description": "Сытное блюдо из горной Гранады: картофель, яйцо, хамон и колбаса. Состав меняется в зависимости от деревни и семейного рецепта."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "21",
+                                                "image": "21.jpg",
+                                                "title": "Принга",
+                                                "origin": "Pringá",
+                                                "description": "Смесь измельчённого мяса и колбас из долго варившегося мясного бульона. В Севилье её часто подают в маленьком хлебном бутерброде."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "22",
+                                                "image": "22.jpg",
+                                                "title": "Хамон иберико де бейота",
+                                                "origin": "Jamón ibérico de bellota",
+                                                "description": "Вяленый хамон из свиней иберийской породы, откармливаемых желудями. Один из самых знаменитых продуктов Андалусии, особенно горных районов Уэльвы."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "23",
+                                                "image": "23.jpg",
+                                                "title": "Кальдерета",
+                                                "origin": "Caldereta",
+                                                "description": "Густое рагу из мяса с овощами и специями. Существуют многочисленные деревенские варианты, в том числе из баранины и козлятины."
+                                    }
+                        ]
+            },
+            {
+                        "id": "sweets",
+                        "num": "IV",
+                        "title": "Сладости и выпечка",
+                        "tabLabel": "IV. Сладости",
+                        "tabBg": "#F0DEC6",
+                        "pages": [
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "24",
+                                                "image": "24.jpg",
+                                                "title": "Пестиньос",
+                                                "origin": "Pestiños",
+                                                "description": "Кусочки теста с вином, анисом и цитрусовой цедрой, обжаренные в масле и покрытые мёдом или сахаром. Их едят и на Рождество, и в Страстную неделю."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "25",
+                                                "image": "25.jpg",
+                                                "title": "Пиононос",
+                                                "origin": "Piononos de Santa Fe",
+                                                "description": "Маленькие рулетики из мягкого бисквита с кремом, пропитанные сиропом и покрытые кремовой шапочкой. Знаменитый десерт из Санта-Фе, близ Гранады."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "26",
+                                                "image": "26.jpg",
+                                                "title": "Тортас де асейте",
+                                                "origin": "Tortas de aceite",
+                                                "description": "Тонкие хрустящие лепёшки с оливковым маслом, сахаром и анисом, иногда с ароматом апельсина."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "27",
+                                                "image": "27.jpg",
+                                                "title": "Тосино де сьело",
+                                                "origin": "Tocino de cielo",
+                                                "description": "Плотный карамельный десерт из яичных желтков и сиропа. Особенно известен в Хересе."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "28",
+                                                "image": "28.jpg",
+                                                "title": "Альфахорес",
+                                                "origin": "Alfajores",
+                                                "description": "Сладости из мёда, миндаля, орехов и специй. Особенно знамениты альфахорес из Медина-Сидония в Кадисе, сохранившие арабские кондитерские традиции."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "29",
+                                                "image": "29.jpg",
+                                                "title": "Полворонес",
+                                                "origin": "Polvorones",
+                                                "description": "Рассыпчатое песочное печенье с миндалём, покрытое сахарной пудрой. Один из символов испанского Рождества."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "30",
+                                                "image": "30.jpg",
+                                                "title": "Мантекадос",
+                                                "origin": "Mantecados",
+                                                "description": "Праздничное песочное печенье на основе муки и свиного жира, с миндалём, корицей, лимоном, кунжутом или какао. Особенно знамениты мантекадос из Эстепы в Севилье и Антекеры в Малаге."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "31",
+                                                "image": "31.jpg",
+                                                "title": "Мостачонес",
+                                                "origin": "Mostachones de Utrera",
+                                                "description": "Мягкая сладкая выпечка из Утреры в провинции Севилья."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "32",
+                                                "image": "32.jpg",
+                                                "title": "Бьенмесабе",
+                                                "origin": "Bienmesabe",
+                                                "description": "Миндальный десерт с сахаром, яйцом и корицей. Особенно известен в Антекере."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "33",
+                                                "image": "33.jpg",
+                                                "title": "Пастель кордобес",
+                                                "origin": "Pastel cordobés",
+                                                "description": "Слоёный пирог из Кордовы с начинкой из волосков тыквы-цитры, посыпанный сахаром и корицей."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "34",
+                                                "image": "34.jpg",
+                                                "title": "Болло мантекаито",
+                                                "origin": "Bollo mantecaíto",
+                                                "description": "Сладкая выпечка из Хаэна на основе свиного жира, с мягкой текстурой и ароматом корицы и лимона."
+                                    }
+                        ]
+            },
+            {
+                        "id": "christmas",
+                        "num": "V",
+                        "title": "Рождественская кухня Андалусии",
+                        "tabLabel": "V. Рождество",
+                        "tabBg": "#E8DFD1",
+                        "pages": [
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "35",
+                                                "image": "35.jpg",
+                                                "title": "Мантекадос и полворонес",
+                                                "origin": "Mantecados y polvorones",
+                                                "description": "Главные рождественские сладости Андалусии. Особенно известны изделия из Эстепы, Антекеры и Руте. Их готовят в разных вариантах: с миндалём, кунжутом, корицей, лимоном и какао."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "36",
+                                                "image": "36.jpg",
+                                                "title": "Альфахорес де Медина-Сидония",
+                                                "origin": "Alfajores de Medina Sidonia",
+                                                "description": "Плотные ароматные сладости из мёда, миндаля, орехов, панировочных сухарей и специй. Один из наиболее узнаваемых праздничных продуктов Кадиса."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "37",
+                                                "image": "37.jpg",
+                                                "title": "Роскос де вино",
+                                                "origin": "Roscos de vino",
+                                                "description": "Рождественские колечки из муки, оливкового масла, сладкого вина, кунжута, лимонной цедры и специй. Их покрывают сахарной пудрой, словно снегом."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "38",
+                                                "image": "38.jpg",
+                                                "title": "Боррачуэлос",
+                                                "origin": "Borrachuelos malagueños",
+                                                "description": "Жареные сладкие пирожки с начинкой из волосков тыквы-цитры или батата, ароматизированные сладким вином и анисом. После жарки их покрывают сахаром или мёдом."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "39",
+                                                "image": "39.jpg",
+                                                "title": "Пан де Кадис",
+                                                "origin": "Pan de Cádiz",
+                                                "description": "Праздничный марципановый десерт, внутри которого находится начинка из цукатов, батата или крема из яичных желтков. Его часто формуют в виде рулета или декоративного хлебца."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "40",
+                                                "image": "40.jpg",
+                                                "title": "Пестиньос (рождественские)",
+                                                "origin": "Pestiños",
+                                                "description": "Традиционная андалусская жареная выпечка с вином, анисом и цитрусовой цедрой, покрытая мёдом или сахаром. В разных семьях её готовят и к Рождеству, и к Semana Santa."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "41",
+                                                "image": "41.jpg",
+                                                "title": "Альмендрас гарапиньядас",
+                                                "origin": "Almendras garrapiñadas",
+                                                "description": "Миндаль в хрустящей карамельной оболочке. Популярная праздничная сладость и уличное лакомство."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "42",
+                                                "image": "42.jpg",
+                                                "title": "Хохалдринас",
+                                                "origin": "Hojaldrinas",
+                                                "description": "Слоёное рождественское печенье с цитрусовым ароматом и сахарной пудрой. Особенно известны в Хаэне."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "43",
+                                                "image": "43.jpg",
+                                                "title": "Туррон де Олула-де-Кастро",
+                                                "origin": "Turrón de Olula de Castro",
+                                                "description": "Местный рождественский туррон из Альмерии, один из региональных вариантов традиционной испанской ореховой сладости."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "44",
+                                                "image": "44.jpg",
+                                                "title": "Пиньонадас",
+                                                "origin": "Piñonadas",
+                                                "description": "Сладости с кедровыми орешками, встречающиеся в рождественской кондитерской традиции Андалусии."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "45",
+                                                "image": "45.jpg",
+                                                "title": "Роскон де Рейес",
+                                                "origin": "Roscón de Reyes",
+                                                "description": "Праздничный сладкий хлеб с цукатами, который едят 5–6 января. Внутри прячут маленькую фигурку и боб: найденная фигурка приносит символическую удачу, а тот, кому достался боб, обычно оплачивает роскон."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "46",
+                                                "image": "46.jpg",
+                                                "title": "Сопа де пикадильо",
+                                                "origin": "Sopa de picadillo",
+                                                "description": "Горячий суп на мясном бульоне с мелкой вермишелью, рубленым яйцом, кусочками хамона и сухариками. Встречается на рождественских столах Андалусии, особенно как первое блюдо ужина в Ночь Рождества."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "47",
+                                                "image": "47.jpg",
+                                                "title": "Лангостинос а ла планча",
+                                                "origin": "Langostinos a la plancha",
+                                                "description": "Крупные креветки, приготовленные на горячей плите с небольшим количеством соли. Частая праздничная закуска на семейных рождественских застольях."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "48",
+                                                "image": "48.jpg",
+                                                "title": "Паво рельено",
+                                                "origin": "Pavo relleno",
+                                                "description": "Запечённая фаршированная индейка — один из вариантов праздничного основного блюда в современных андалусских семьях. Начинка может включать мясо, сухофрукты, орехи и специи."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "49",
+                                                "image": "49.jpg",
+                                                "title": "Кордеро а ла миэль",
+                                                "origin": "Cordero a la miel",
+                                                "description": "Баранина, медленно приготовленная с мёдом и ароматными специями. Блюдо сочетает мясную традицию региона с характерным использованием мёда и пряностей."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "50",
+                                                "image": "50.jpg",
+                                                "title": "Паво а ла альпухарренья",
+                                                "origin": "Pavo a la alpujarreña",
+                                                "description": "Индейка с пряностями, которую подают с соусом из миндаля и вина. Вариант праздничного блюда, связанный с кухней Альпухарры."
+                                    }
+                        ]
+            },
+            {
+                        "id": "products",
+                        "num": "VI",
+                        "title": "Продукты, которыми славится Андалусия",
+                        "tabLabel": "VI. Продукты",
+                        "tabBg": "#EFE2C4",
+                        "pages": [
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "51",
+                                                "image": "51.jpg",
+                                                "title": "Оливковое масло",
+                                                "origin": "Aceite de oliva de Andalucía",
+                                                "description": "Один из главных продуктов региона, особенно Хаэна."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "52",
+                                                "image": "52.jpg",
+                                                "title": "Иберийский хамон",
+                                                "origin": "Jamón ibérico",
+                                                "description": "Знаменитый продукт горных районов Уэльвы и Кордовы."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "53",
+                                                "image": "53.jpg",
+                                                "title": "Белые креветки Уэльвы",
+                                                "origin": "Gamba blanca de Huelva",
+                                                "description": "Деликатес атлантического побережья."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "54",
+                                                "image": "54.jpg",
+                                                "title": "Креветки Санлукара",
+                                                "origin": "Langostinos de Sanlúcar",
+                                                "description": "Знаменитые крупные креветки из района устья Гвадалквивира."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "55",
+                                                "image": "55.jpg",
+                                                "title": "Красный тунец",
+                                                "origin": "Atún rojo",
+                                                "description": "Особенно ценится в Кадисе."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "56",
+                                                "image": "56.jpg",
+                                                "title": "Миндаль",
+                                                "origin": "Almendra andaluza",
+                                                "description": "Важный ингредиент андалусских десертов."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "57",
+                                                "image": "57.jpg",
+                                                "title": "Апельсины и цитрусовые",
+                                                "origin": "Cítricos del Guadalquivir",
+                                                "description": "Характерны для долины Гвадалквивира и Кордовы."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "58",
+                                                "image": "58.jpg",
+                                                "title": "Тропические фрукты",
+                                                "origin": "Frutas tropicales",
+                                                "description": "Манго, авокадо и чиримойя выращиваются на побережье Гранады и Малаги."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "59",
+                                                "image": "59.jpg",
+                                                "title": "Мёд и горные сыры",
+                                                "origin": "Miel y quesos de sierra",
+                                                "description": "Традиционные продукты сельских и горных областей."
+                                    }
+                        ]
+            },
+            {
+                        "id": "tapas",
+                        "num": "VII",
+                        "title": "Тапас и гастрономическая культура",
+                        "tabLabel": "VII. Тапас",
+                        "tabBg": "#E6D3B8",
+                        "pages": [
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "60",
+                                                "image": "60.jpg",
+                                                "title": "Монтадитос",
+                                                "origin": "Montaditos",
+                                                "description": "Маленькие бутерброды с хамоном, мясом, сыром или рыбой. Часть культуры тапас — привычного способа встречаться и пробовать разные блюда в нескольких барах."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "61",
+                                                "image": "61.jpg",
+                                                "title": "Бандерильяс",
+                                                "origin": "Banderillas",
+                                                "description": "Небольшие закуски на шпажках: оливки, овощи и другие ингредиенты."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "62",
+                                                "image": "62.jpg",
+                                                "title": "Энсаладилья руса",
+                                                "origin": "Ensaladilla rusa",
+                                                "description": "Картофельный салат с майонезом, часто с тунцом."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "63",
+                                                "image": "63.jpg",
+                                                "title": "Карильяда",
+                                                "origin": "Carrillada",
+                                                "description": "Медленно тушёные свиные или говяжьи щёки."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "64",
+                                                "image": "64.jpg",
+                                                "title": "Павиас де бакалао",
+                                                "origin": "Pavías de bacalao",
+                                                "description": "Кусочки трески в кляре, обжаренные до золотистой корочки."
+                                    }
+                        ]
+            },
+            {
+                        "id": "drinks",
+                        "num": "VIII",
+                        "title": "Напитки Андалусии",
+                        "tabLabel": "VIII. Напитки",
+                        "tabBg": "#E6CCD2",
+                        "pages": [
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "65",
+                                                "image": "65.jpg",
+                                                "title": "Херес",
+                                                "origin": "Jerez / Sherry",
+                                                "description": "Знаменитое креплёное вино из провинции Кадис. Сухие разновидности хорошо сочетаются с рыбой, морепродуктами и тапас."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "66",
+                                                "image": "66.jpg",
+                                                "title": "Мансанилья",
+                                                "origin": "Manzanilla",
+                                                "description": "Сухое вино из Санлукара-де-Баррамеда, связанное с морским климатом и местной винной традицией."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "67",
+                                                "image": "67.jpg",
+                                                "title": "Вино Монтийя-Морилес",
+                                                "origin": "Montilla-Moriles",
+                                                "description": "Вина из провинции Кордова, включая сухие и сладкие разновидности."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "68",
+                                                "image": "68.jpg",
+                                                "title": "Малагское вино",
+                                                "origin": "Vino de Málaga",
+                                                "description": "Традиционные сладкие вина с ароматом сухофруктов и винограда."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "69",
+                                                "image": "69.jpg",
+                                                "title": "Ребухито",
+                                                "origin": "Rebujito",
+                                                "description": "Коктейль из сухого хереса или мансанильи с газировкой. Особенно популярен во время Севильской апрельской ярмарки."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "70",
+                                                "image": "70.jpg",
+                                                "title": "Москатель",
+                                                "origin": "Moscatel",
+                                                "description": "Ароматное сладкое вино, которое также используют в рождественской выпечке."
+                                    }
+                        ]
+            },
+            {
+                        "id": "festivals",
+                        "num": "IX",
+                        "title": "Гастрономические праздники и традиции",
+                        "tabLabel": "IX. Праздники",
+                        "tabBg": "#DDD6E6",
+                        "pages": [
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "71",
+                                                "image": "71.jpg",
+                                                "title": "Рождественская выпечка",
+                                                "origin": "Dulces de Navidad",
+                                                "description": "В декабре в Андалусии появляются пестиньос, полворонес, мантекадос, альфахорес и другие праздничные сладости. Многие рецепты связаны с домашним приготовлением и монастырскими кондитерскими."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "72",
+                                                "image": "72.jpg",
+                                                "title": "Страстная неделя",
+                                                "origin": "Semana Santa",
+                                                "description": "Помимо религиозных процессий, это сезон традиционных сладостей, в том числе пестиньос и торрихас."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "73",
+                                                "image": "73.jpg",
+                                                "title": "Апрельская ярмарка в Севилье",
+                                                "origin": "Feria de Abril",
+                                                "description": "В праздничных касетах подают тапас, жареную рыбу, хамон и ребухито. Еда и напитки становятся частью многодневного общения, музыки и танцев."
+                                    },
+                                    {
+                                                "type": "photo",
+                                                "photoNum": "74",
+                                                "image": "74.jpg",
+                                                "title": "Морские гастрономические праздники",
+                                                "origin": "Fiestas marineras",
+                                                "description": "Прибрежные города проводят праздники сардин, тунца и морепродуктов, отражая традиции рыболовства и сезонного улова."
+                                    }
+                        ]
+            },
+            {
+                        "id": "map",
+                        "num": "X",
+                        "title": "Гастрономическая карта Андалусии",
+                        "tabLabel": "X. Карта",
+                        "tabBg": "#D2DFD8",
+                        "pages": []
+            }
+];
+
+
+    const MAP_ENTRIES = [
+      {
+            "title": "Кордова",
+            "origin": "Provincia de Córdoba",
+            "desc": "Сальморехо, фламенкин, рабо де торо, пастель кордобес."
+      },
+      {
+            "title": "Малага",
+            "origin": "Provincia de Málaga",
+            "desc": "Эспето, ахобланко, порра анткерана, боррачуэлос, роскос де вино."
+      },
+      {
+            "title": "Кадис",
+            "origin": "Provincia de Cádiz",
+            "desc": "Тортильитас де камаронес, пескаито фрито, красный тунец, пан де Кадис, альфахорес Медина-Сидонии."
+      },
+      {
+            "title": "Гранада",
+            "origin": "Provincia de Granada",
+            "desc": "Пиононос, плато альпухарреньо, тортилья дель Сакромонте."
+      },
+      {
+            "title": "Хаэн",
+            "origin": "Provincia de Jaén",
+            "desc": "Пипиррана, андрахос, оливковое масло, хохалдринас."
+      },
+      {
+            "title": "Уэльва",
+            "origin": "Provincia de Huelva",
+            "desc": "Белые креветки, хамон, блюда из каракатицы и бобов."
+      },
+      {
+            "title": "Севилья",
+            "origin": "Provincia de Sevilla",
+            "desc": "Гаспачо, шпинат с нутом, принга, мантекадос Эстепы, мостачонес Утреры."
+      },
+      {
+            "title": "Альмерия",
+            "origin": "Provincia de Almería",
+            "desc": "Гурульос, блюда из овощей и морепродуктов, туррон Олула-де-Кастро."
+      },
+      {
+            "title": "Антекера",
+            "origin": "Antequera",
+            "desc": "Бьенмесабе, мантекадос и полворонес."
+      },
+      {
+            "title": "Санлукар-де-Баррамеда",
+            "origin": "Sanlúcar de Barrameda",
+            "desc": "Креветки Санлукара, мансанилья."
+      },
+      {
+            "title": "Херес-де-ла-Фронтера",
+            "origin": "Jerez de la Frontera",
+            "desc": "Хересные вина, тосино де сьело, рождественские роскос."
+      }
+];
+    const PAGES = [];
+    SECTIONS.forEach(sec => {
+      sec.pages.forEach((pageItem, idx) => {
+        PAGES.push({
+          ...pageItem,
+          sectionId: sec.id,
+          sectionNum: sec.num,
+          sectionTitle: sec.title,
+          isFirstInSection: idx === 0
+        });
+      });
+    });
+
+    const TOTAL_PAGES = PAGES.length + 3; // 1 — Вступление, 2 — Оглавление, 3..76 — блюда (01–74), 77 — Карта
+
+    let currentPageIdx = 0;
+    let bookState = 'front';
+
+    const frontCoverEl = document.getElementById('front-cover-view');
+    const openNotebookEl = document.getElementById('open-notebook-view');
+    const backCoverEl = document.getElementById('back-cover-view');
+    const stickyTabsEl = document.getElementById('sticky-tabs');
+    const closeBookBtnEl = document.getElementById('close-book-btn');
+    const footerTocBtnEl = document.getElementById('footer-toc-btn');
+    const paperSheetEl = document.getElementById('paper-sheet');
+
+    // Кэш уже загруженных и декодированных изображений (мгновенный показ без мигания)
+    const _imageCache = new Map();
+
+    function formatSealBadges(rawText) {
+      if (!rawText) return '';
+      return rawText.replace(/\[\[(DOP|IGP)\]\]/g, (_, code) => {
+        const cls = code === 'DOP' ? 'seal-dop' : 'seal-igp';
+        return `<button type="button" class="seal-badge ${cls}" onclick="openSealModal('${code}', event)" title="Нажмите, чтобы узнать значение ${code}"><span class="seal-dot">●</span>${code}</button>`;
+      });
+    }
+
+    function initStickyTabs() {
+      stickyTabsEl.innerHTML = SECTIONS.map(sec => `
+        <button
+          type="button"
+          data-sec-id="${sec.id}"
+          onclick="jumpToSection('${sec.id}')"
+          style="background-color: ${sec.tabBg};"
+          class="sticky-tab is-back"
+        >
+          ${sec.tabLabel}
+        </button>
+      `).join('');
+    }
+
+    function updateStickyTabs(activeSectionId) {
+      const buttons = stickyTabsEl.querySelectorAll('.sticky-tab');
+      let activeBtn = null;
+
+      buttons.forEach(btn => {
+        const isCurrent = btn.getAttribute('data-sec-id') === activeSectionId;
+        btn.classList.toggle('is-front', isCurrent);
+        btn.classList.toggle('is-back', !isCurrent);
+        if (isCurrent) activeBtn = btn;
+      });
+
+      if (activeBtn) {
+        const targetScroll =
+          activeBtn.offsetLeft -
+          (stickyTabsEl.clientWidth / 2) +
+          (activeBtn.offsetWidth / 2);
+        stickyTabsEl.scrollTo({
+          left: Math.max(0, targetScroll),
+          behavior: 'auto'
+        });
+      }
+    }
+
+    function setBookState(state) {
+      bookState = state;
+      const isInsideBook = state === 'open' || state === 'toc' || state === 'intro' || state === 'map';
+      frontCoverEl.classList.toggle('hidden', state !== 'front');
+      openNotebookEl.classList.toggle('hidden', !isInsideBook);
+      backCoverEl.classList.toggle('hidden', state !== 'back');
+      stickyTabsEl.classList.toggle('hidden', !isInsideBook);
+      closeBookBtnEl.classList.toggle('hidden', !isInsideBook);
+      footerTocBtnEl.classList.toggle('hidden', state !== 'open' && state !== 'map');
+    }
+
+    function openFirstContentPage() {
+      currentPageIdx = 0;
+      setBookState('open');
+      renderContentPage('next');
+    }
+
+        function openIntroPage(direction = 'next') {
+      setBookState('intro');
+      updateStickyTabs('');
+      renderIntroPage(direction);
+    }
+
+    function renderIntroPage(direction = 'next') {
+      paperSheetEl.classList.remove('anim-next', 'anim-prev');
+      void paperSheetEl.offsetWidth;
+      paperSheetEl.classList.add(direction === 'prev' ? 'anim-prev' : 'anim-next');
+
+      paperSheetEl.innerHTML = `
+        <div class="page-top-meta">
+          <span class="section-kicker">Вступление</span>
+          <button type="button" class="toc-mini-btn" onclick="openTableOfContents('next')">Оглавление →</button>
+        </div>
+
+        <div class="intro-body">
+          <h2 class="intro-title">Андалусская кухня</h2>
+          <div class="intro-divider">
+            <span></span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="#C8A252">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+            </svg>
+            <span></span>
+          </div>
+          <p class="intro-text">Андалусская кухня — это сочетание средиземноморских продуктов, арабского гастрономического наследия, крестьянской кухни и рыбацких традиций. Здесь оливковые рощи соседствуют с апельсиновыми садами, горные деревни — с рыбацкими портами, а простая домашняя еда стала частью гастрономической культуры Испании.</p>
+          <p class="intro-text">В основе кухни — оливковое масло, хлеб, томаты, миндаль, чеснок, рыба, морепродукты, свинина и сезонные овощи. Особенно характерны холодные супы, жареная рыба, тушёное мясо, тапас и сладости с арабскими корнями.</p>
+        </div>
+
+        <footer class="page-footer-nav">
+          <button type="button" class="nav-link-btn prev-btn" onclick="openIntroPage('prev')">← Вступление</button>
+          <span class="page-num-label">2 / ${TOTAL_PAGES}</span>
+          <button type="button" class="nav-link-btn next-btn" onclick="openTableOfContents('next')">Оглавление →</button>
+        </footer>
+      `;
+    }
+
+    function openTableOfContents(direction = 'next') {
+      setBookState('toc');
+      updateStickyTabs('');
+      renderTableOfContents(direction);
+    }
+
+    function showFrontCover() {
+      currentPageIdx = 0;
+      setBookState('front');
+    }
+
+    function closeToBackCover() {
+      setBookState('back');
+    }
+
+    function openMapPage(direction = 'next') {
+      setBookState('map');
+      updateStickyTabs('map');
+      renderMapPage(direction);
+    }
+
+    function renderMapPage(direction = 'next') {
+      const mapPageNum = PAGES.length + 3;
+      paperSheetEl.classList.remove('anim-next', 'anim-prev');
+      void paperSheetEl.offsetWidth;
+      paperSheetEl.classList.add(direction === 'prev' ? 'anim-prev' : 'anim-next');
+
+      const listHtml = MAP_ENTRIES.map(item => `
+        <li class="map-item">
+          <div class="map-item-header">
+            <span class="map-city">${item.title}</span>
+            <span class="map-origin">${item.origin}</span>
+          </div>
+          <p class="map-dishes">${item.desc}</p>
+        </li>
+      `).join('');
+
+      paperSheetEl.innerHTML = `
+        <div class="page-top-meta">
+          <span class="section-kicker">X. Гастрономическая карта Андалусии</span>
+          <button type="button" class="toc-mini-btn" onclick="openTableOfContents('prev')">Оглавление</button>
+        </div>
+
+        <div class="map-body">
+          <p class="map-intro-note">Что и где лучше пробовать — единый список по городам и провинциям</p>
+          <ul class="map-list">${listHtml}</ul>
+        </div>
+
+        <footer class="page-footer-nav">
+          <button type="button" class="nav-link-btn prev-btn" onclick="prevPage()">← Назад</button>
+          <span class="page-num-label">${mapPageNum} / ${TOTAL_PAGES}</span>
+          <button type="button" class="nav-link-btn next-btn" onclick="closeToBackCover()">Конец →</button>
+        </footer>
+      `;
+    }
+
+    function jumpToSection(sectionId) {
+      if (sectionId === 'map') {
+        openMapPage(bookState === 'toc' ? 'next' : 'prev');
+        return;
+      }
+      const targetIdx = PAGES.findIndex(p => p.sectionId === sectionId);
+      if (targetIdx === -1) return;
+      const dir = (bookState === 'toc' || bookState === 'map' || targetIdx >= currentPageIdx) ? 'next' : 'prev';
+      currentPageIdx = targetIdx;
+      setBookState('open');
+      renderContentPage(dir);
+    }
+
+    function jumpToPage(pageIdx) {
+      if (pageIdx < 0 || pageIdx >= PAGES.length) return;
+      const dir = (bookState === 'toc' || pageIdx >= currentPageIdx) ? 'next' : 'prev';
+      currentPageIdx = pageIdx;
+      setBookState('open');
+      renderContentPage(dir);
+    }
+
+    function nextPage() {
+      if (bookState === 'toc') {
+        openFirstContentPage();
+        return;
+      }
+      if (bookState === 'map') {
+        closeToBackCover();
+        return;
+      }
+      if (currentPageIdx < PAGES.length - 1) {
+        currentPageIdx += 1;
+        renderContentPage('next');
+      } else {
+        openMapPage('next');
+      }
+    }
+
+    function prevPage() {
+      if (bookState === 'toc') {
+        openIntroPage('prev');
+        return;
+      }
+      if (bookState === 'intro') {
+        showFrontCover();
+        return;
+      }
+      if (bookState === 'map') {
+        currentPageIdx = PAGES.length - 1;
+        setBookState('open');
+        renderContentPage('prev');
+        return;
+      }
+      if (currentPageIdx > 0) {
+        currentPageIdx -= 1;
+        renderContentPage('prev');
+      } else {
+        openTableOfContents('prev');
+      }
+    }
+
+    function handleImageError(imgEl, photoNum) {
+      const step = Number(imgEl.dataset.fallbackStep || '0');
+      if (step === 0) {
+        imgEl.dataset.fallbackStep = '1';
+        imgEl.src = `${photoNum}.png`;
+      } else if (step === 1) {
+        imgEl.dataset.fallbackStep = '2';
+        imgEl.src = `${photoNum}.webp`;
+      } else {
+        imgEl.style.display = 'none';
+      }
+    }
+
+    // Предзагрузка и принудительное декодирование в память браузера
+    function preloadPageImage(idx) {
+      if (idx < 0 || idx >= PAGES.length) return null;
+      const page = PAGES[idx];
+      if (page.type !== 'photo' || !page.image) return null;
+      if (_imageCache.has(page.image)) return _imageCache.get(page.image);
+
+      const img = new Image();
+      img.decoding = 'sync';
+      img.src = page.image;
+      img.onload = () => {
+        if (img.decode) img.decode().catch(() => {});
+      };
+      _imageCache.set(page.image, img);
+      return img;
+    }
+
+    function preloadNeighborPages(idx) {
+      for (let d = -2; d <= 5; d++) {
+        preloadPageImage(idx + d);
+      }
+    }
+
+    // Фоновая предзагрузка всех изображений путеводителя (сначала ближайшие, потом остальные по очереди)
+    function warmUpAllImages() {
+      let i = 0;
+      const loadNextBatch = () => {
+        const end = Math.min(i + 4, PAGES.length);
+        for (; i < end; i++) {
+          preloadPageImage(i);
+        }
+        if (i < PAGES.length) {
+          setTimeout(loadNextBatch, 180);
+        }
+      };
+      setTimeout(loadNextBatch, 300);
+    }
+
+    function renderTableOfContents(direction = 'next') {
+      paperSheetEl.classList.remove('anim-next', 'anim-prev');
+      void paperSheetEl.offsetWidth;
+      paperSheetEl.classList.add(direction === 'prev' ? 'anim-prev' : 'anim-next');
+
+      let runningIndex = 0;
+      const sectionsHtml = SECTIONS.map(sec => {
+        const firstIdx = runningIndex;
+        const itemsHtml = sec.pages.map(p => {
+          const pageIdx = runningIndex;
+          const pageDisplayNum = pageIdx + 3;
+          runningIndex += 1;
+          return `
+            <button type="button" class="toc-page-link" onclick="jumpToPage(${pageIdx})">
+              <span>${p.title}</span>
+              <span class="toc-page-num">стр. ${pageDisplayNum}</span>
+            </button>
+          `;
+        }).join('');
+
+        const mapPageNum = PAGES.length + 3;
+        const secClick = sec.pages.length
+          ? `jumpToPage(${firstIdx})`
+          : `openMapPage('next')`;
+        const secItems = sec.pages.length
+          ? itemsHtml
+          : `<button type="button" class="toc-page-link" onclick="openMapPage('next')">
+               <span>Список городов и провинций (без фото)</span>
+               <span class="toc-page-num">стр. ${mapPageNum}</span>
+             </button>`;
+        return `
+          <div class="toc-section-card">
+            <button type="button" class="toc-section-btn" onclick="${secClick}">
+              <span>${sec.num}. ${sec.title}</span>
+              <span style="font-size:13px; color:var(--gold-muted); flex-shrink:0;">открыть →</span>
+            </button>
+            <div class="toc-pages-list">${secItems}</div>
+          </div>
+        `;
+      }).join('');
+
+      paperSheetEl.innerHTML = `
+        <div class="page-top-meta">
+          <span class="section-kicker">Оглавление</span>
+          <button type="button" class="toc-mini-btn" onclick="openFirstContentPage()">К I разделу →</button>
+        </div>
+
+        <div class="toc-body">
+          ${sectionsHtml}
+        </div>
+
+        <footer class="page-footer-nav">
+          <button type="button" class="nav-link-btn prev-btn" onclick="openIntroPage('prev')">← Вступление</button>
+          <span class="page-num-label">2 / ${TOTAL_PAGES}</span>
+          <button type="button" class="nav-link-btn next-btn" onclick="openFirstContentPage()">Вперёд →</button>
+        </footer>
+      `;
+    }
+
+    function renderContentPage(direction = 'next') {
+      const page = PAGES[currentPageIdx];
+      const pageNum = currentPageIdx + 3;
+
+      paperSheetEl.classList.remove('anim-next', 'anim-prev');
+      void paperSheetEl.offsetWidth;
+      paperSheetEl.classList.add(direction === 'prev' ? 'anim-prev' : 'anim-next');
+
+      const cachedImg = preloadPageImage(currentPageIdx);
+      const isAlreadyReady = cachedImg && cachedImg.complete && cachedImg.naturalWidth > 0;
+
+      const contentHtml = `
+        <!-- Золотистое паспарту для фотографии -->
+        <div class="passepartout-wrap">
+          <div class="photo-viewport">
+            <div class="photo-fallback-art">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9E7C3B" stroke-width="1.4">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <circle cx="8.5" cy="9.5" r="1.5" />
+                <path d="M21 16L16 11L5 20" />
+              </svg>
+              <span class="fallback-file-badge">${page.image}</span>
+              <span class="fallback-caption">${page.title}</span>
+            </div>
+            <img
+              src="${isAlreadyReady ? cachedImg.src : page.image}"
+              alt="${page.title}"
+              class="photo-img"
+              loading="eager" fetchpriority="high" decoding="sync"
+              onerror="handleImageError(this, '${page.photoNum}');"
+              onclick="openPhotoModal(this.src, '${page.title.replace(/'/g, "\\'")}')"
+            />
+          </div>
+        </div>
+
+        <div class="product-body">
+          <h2 class="dish-title">${page.title}</h2>
+          <p class="dish-origin">${page.origin}</p>
+          <p class="dish-desc">${formatSealBadges(page.description)}</p>
+        </div>
+      `;
+
+      paperSheetEl.innerHTML = `
+        <div class="page-top-meta">
+          <span class="section-kicker">${page.sectionNum}. ${page.sectionTitle}</span>
+          <button type="button" class="toc-mini-btn" onclick="openTableOfContents('prev')">Оглавление</button>
+        </div>
+
+        ${contentHtml}
+
+        <footer class="page-footer-nav">
+          <button type="button" class="nav-link-btn prev-btn" onclick="prevPage()">← Назад</button>
+          <span class="page-num-label">${pageNum} / ${TOTAL_PAGES}</span>
+          <button type="button" class="nav-link-btn next-btn" onclick="nextPage()">Вперёд →</button>
+        </footer>
+      `;
+
+      updateStickyTabs(page.sectionId);
+      preloadNeighborPages(currentPageIdx);
+    }
+
+    function openSealModal(code, event) {
+      if (event) event.stopPropagation();
+      const info = SEAL_DEFINITIONS[code];
+      if (!info) return;
+
+      const badgeEl = document.getElementById('seal-wax-circle');
+      badgeEl.textContent = info.code;
+      badgeEl.className = `wax-seal-circle ${info.cssClass}`;
+
+      document.getElementById('seal-modal-latin').textContent = info.latin;
+      document.getElementById('seal-modal-title').textContent = info.title;
+      document.getElementById('seal-modal-desc').textContent = info.description;
+
+      document.getElementById('seal-modal').classList.remove('hidden');
+    }
+
+    function closeSealModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('seal-modal').classList.add('hidden');
+    }
+
+    function openPhotoModal(src, title) {
+      const modal = document.getElementById('photo-modal');
+      document.getElementById('modal-img').src = src;
+      document.getElementById('modal-caption').textContent = title;
+      modal.classList.remove('hidden');
+    }
+
+    function closePhotoModal(event) {
+      if (event && event.target !== event.currentTarget && event.target.id !== 'modal-caption') return;
+      document.getElementById('photo-modal').classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', e => {
+      const sealOpen = !document.getElementById('seal-modal').classList.contains('hidden');
+      if (sealOpen) {
+        if (e.key === 'Escape') closeSealModal();
+        return;
+      }
+
+      const photoOpen = !document.getElementById('photo-modal').classList.contains('hidden');
+      if (photoOpen) {
+        if (e.key === 'Escape') closePhotoModal();
+        return;
+      }
+
+      if (bookState === 'front') {
+        if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') openIntroPage('next');
+        return;
+      }
+
+      if (bookState === 'intro') {
+        if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') openTableOfContents('next');
+        if (e.key === 'ArrowLeft') showFrontCover();
+        return;
+      }
+
+      if (bookState === 'toc') {
+        if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') openFirstContentPage();
+        if (e.key === 'ArrowLeft') openIntroPage('prev');
+        return;
+      }
+
+      if (bookState === 'back') {
+        if (e.key === 'ArrowLeft') {
+          openMapPage('prev');
+        } else if (e.key === 'Enter' || e.key === ' ') {
+          openTableOfContents('next');
+        }
+        return;
+      }
+
+      if (bookState === 'open') {
+        if (e.key === 'ArrowRight') nextPage();
+        if (e.key === 'ArrowLeft') prevPage();
+      }
+    });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchOnTabs = false;
+
+    document.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+      touchOnTabs = Boolean(e.target.closest('#sticky-tabs'));
+    }, { passive: true });
+
+    document.addEventListener('touchend', e => {
+      if (touchOnTabs) return;
+      const sealOpen = !document.getElementById('seal-modal').classList.contains('hidden');
+      const photoOpen = !document.getElementById('photo-modal').classList.contains('hidden');
+      if (sealOpen || photoOpen) return;
+
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+        if (bookState === 'front' && dx < 0) {
+          openIntroPage('next');
+        } else if (bookState === 'intro') {
+          if (dx < 0) openTableOfContents('next');
+          else showFrontCover();
+        } else if (bookState === 'toc') {
+          if (dx < 0) openFirstContentPage();
+          else openIntroPage('prev');
+        } else if (bookState === 'open') {
+          if (dx < 0) nextPage();
+          else prevPage();
+        } else if (bookState === 'back' && dx > 0) {
+          openMapPage('prev');
+        }
+      }
+    }, { passive: true });
+
+    initStickyTabs();
+    preloadNeighborPages(0);
+    warmUpAllImages();
+  </script>
+</body>
+</html>
